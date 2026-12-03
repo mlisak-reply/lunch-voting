@@ -1,0 +1,33 @@
+# Dependencies
+/node_modules
+npm-debug.log*
+yarn-error.log*
+
+# Angular build output
+/dist
+/.angular
+/tmp
+/out-tsc
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Editors / IDE
+/.idea
+/.vscode
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Test coverage
+/coverage
+
+# Vercel
+.vercel
