@@ -6,7 +6,7 @@ Pick a name -> create a poll with restaurant options and a deadline -> share the
 
 ## Live app
 
-**[lunch-voting-jnjp-a5ygggcic-mlisak-reply.vercel.app](https://lunch-voting-jnjp-a5ygggcic-mlisak-reply.vercel.app/)** - deployed on Vercel. 
+**[lunch-voting-2fdj5qi4o-mlisak-reply.vercel.app](https://lunch-voting-2fdj5qi4o-mlisak-reply.vercel.app/)** - deployed on Vercel. 
 
 If this link ever goes stale (Vercel generates a new URL per deployment), see [Run it locally](#run-it-locally) or [Deploy your own](#deploy-your-own) below.
 
