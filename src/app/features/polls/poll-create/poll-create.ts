@@ -24,10 +24,10 @@ import { Router, RouterLink } from '@angular/router';
 import AirDatepicker from 'air-datepicker';
 import type { AirDatepickerLocale } from 'air-datepicker';
 import {
-  createPollOptionsSchema,
   createPollSchema,
   pollDeadlineSchema,
   pollOptionNameSchema,
+  pollOptionsListSchema,
   pollTitleSchema,
 } from '../../../../../lib/schemas';
 import { ErrorService } from '../../../core/services/error.service';
@@ -86,7 +86,7 @@ export class PollCreatePage implements OnInit, AfterViewInit, OnDestroy {
   readonly submitError = signal<string | null>(null);
 
   readonly options = new FormArray<OptionForm>([this.createOption(), this.createOption()], {
-    validators: [zodValidator(createPollOptionsSchema)],
+    validators: [zodValidator(pollOptionsListSchema)],
   });
 
   readonly form = this.formBuilder.group({

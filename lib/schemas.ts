@@ -73,6 +73,15 @@ export const createPollOptionsSchema = z
   .max(10, 'A poll can have at most 10 options.')
   .superRefine(validateUniqueOptionNames);
 
+// Validates only array-level concerns (length, uniqueness), not each option's own name
+// requiredness/length - that's already enforced by each option's own form control validator.
+// Used for the options FormArray so its error doesn't duplicate a per-option "required" message.
+export const pollOptionsListSchema = z
+  .array(z.object({ name: z.string(), restaurantSlug: z.string().optional() }))
+  .min(2, 'Add at least 2 options.')
+  .max(10, 'A poll can have at most 10 options.')
+  .superRefine(validateUniqueOptionNames);
+
 export const createPollSchema = z.object({
   title: pollTitleSchema,
   options: createPollOptionsSchema,

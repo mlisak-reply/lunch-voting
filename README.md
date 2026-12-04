@@ -97,6 +97,3 @@ See **[docs/TESTING.md](docs/TESTING.md)** for the full test guide: automated ch
 
 - [`docs/TESTING.md`](docs/TESTING.md) - the test guide.
 - [`docs/openapi.yaml`](docs/openapi.yaml) - REST API contract.
-- [`docs/PLAN.md`](docs/PLAN.md) - original project plan.
-- [`docs/PROGRESS.md`](docs/PROGRESS.md) - development changelog.
-
