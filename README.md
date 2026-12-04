@@ -1,6 +1,8 @@
 # Vote&Dine
 
-Angular app that helps a team decide where to go for lunch: pick a name, create a poll with restaurant options and a deadline, share the link, and watch the results update live until voting closes.
+Angular app that helps a team decide where to go for lunch or integration dinner.
+
+Pick a name -> create a poll with restaurant options and a deadline -> share the link and watch the results update live until voting closes.
 
 ## Live app
 
