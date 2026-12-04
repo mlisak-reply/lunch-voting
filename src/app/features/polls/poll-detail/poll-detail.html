@@ -15,7 +15,15 @@
     </p>
 
     @if (!data.results.isClosed) {
-      <p class="countdown" aria-live="polite">{{ timeRemaining() }}</p>
+      @if (isBrowser) {
+        <countdown-timer
+          [attr.deadline]="data.poll.deadline"
+          [attr.label]="'Voting closes in'"
+          (expired)="onCountdownExpired()"
+        ></countdown-timer>
+      } @else {
+        <p class="countdown" aria-live="polite">{{ timeRemaining() }}</p>
+      }
     }
 
     @if (!data.results.isClosed) {

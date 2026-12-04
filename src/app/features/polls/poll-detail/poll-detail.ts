@@ -2,6 +2,7 @@ import { DatePipe, isPlatformBrowser } from '@angular/common';
 import {
   Component,
   computed,
+  CUSTOM_ELEMENTS_SCHEMA,
   DestroyRef,
   inject,
   makeStateKey,
@@ -41,13 +42,17 @@ const LIVE_RESULTS_INTERVAL_MS = 5000;
   imports: [DatePipe, RouterLink, ResultsChartComponent],
   templateUrl: './poll-detail.html',
   styleUrl: './poll-detail.scss',
+  // `<countdown-timer>` is a native custom element (see `web-components/countdown-timer.ts`
+  // and `main.ts`), not an Angular component, so the template compiler needs this schema to
+  // allow its unknown tag and `deadline`/`label` attributes.
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class PollDetailPage implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly pollService = inject(PollService);
   private readonly errorService = inject(ErrorService);
   private readonly destroyRef = inject(DestroyRef);
-  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+  readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   private readonly transferState = inject(TransferState);
   private readonly nowMs = toSignal(
     this.isBrowser ? timer(0, 1000).pipe(map(() => Date.now())) : of(Date.now()),
@@ -113,6 +118,24 @@ export class PollDetailPage implements OnInit {
           this.transferState.set(this.transferKey(details.poll.id), details);
         }
       });
+  }
+
+  /**
+   * Called when the `<countdown-timer>` web component's own clock reaches zero. Refreshes the
+   * poll immediately instead of waiting for the next 5-second live-results tick, so the closed
+   * state and winner appear as soon as the deadline passes.
+   */
+  onCountdownExpired(): void {
+    const pollId = this.details()?.poll.id;
+
+    if (!pollId) {
+      return;
+    }
+
+    this.pollService
+      .getPoll(pollId)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((details) => this.details.set(details));
   }
 
   vote(): void {

@@ -39,4 +39,12 @@ module.exports = tseslint.config(
     extends: [...angular.configs.templateRecommended, ...angular.configs.templateAccessibility],
     rules: {},
   },
+  {
+    // Native custom elements (Angular Elements) are meant to be usable outside Angular, so they
+    // intentionally skip the app-prefix convention used for regular Angular components.
+    files: ['src/app/web-components/**/*.ts'],
+    rules: {
+      '@angular-eslint/component-selector': 'off',
+    },
+  },
 );
