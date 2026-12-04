@@ -17,13 +17,13 @@
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 
-  --color-background: #f7f8f3;
+  --color-background: #f8f7fb;
   --color-surface: #fff;
-  --color-text: #1d2b24;
-  --color-muted: #68756c;
-  --color-border: #e2e8e2;
-  --color-primary: #24734f;
-  --color-primary-soft: #e3f2e9;
+  --color-text: #241b33;
+  --color-muted: #6b6478;
+  --color-border: #e3dff0;
+  --color-primary: #6d28d9;
+  --color-primary-soft: #ede9fe;
   --color-success: #24734f;
   --color-success-soft: #e4f3e8;
   --color-closed: #795a22;
@@ -95,7 +95,7 @@ input[aria-invalid='true'] {
 }
 
 .button:hover:not(:disabled) {
-  background: #1b5b3e;
+  background: #5b21b6;
   transform: translateY(-1px);
 }
 

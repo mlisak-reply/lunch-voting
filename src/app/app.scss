@@ -61,11 +61,14 @@
   border-radius: 0.7rem;
   color: white;
   display: inline-flex;
-  font-size: 0.75rem;
   height: 2rem;
   justify-content: center;
-  letter-spacing: 0.03em;
   width: 2rem;
+}
+
+.brand__mark svg {
+  height: 1.3rem;
+  width: 1.3rem;
 }
 
 .main-nav {
