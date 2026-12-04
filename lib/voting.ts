@@ -95,7 +95,7 @@ export function applyOptimisticVote(
 }
 
 /**
- * Formats the time left until `deadline` as a short, human-readable string (e.g. "2d 05h left").
+ * Formats the time left until `deadline` as a short, human-readable string (e.g. "2d 05h").
  * Returns "Voting closed" once the deadline has passed.
  */
 export function formatTimeRemaining(deadline: string, now: Date = new Date()): string {
@@ -119,16 +119,16 @@ export function formatTimeRemaining(deadline: string, now: Date = new Date()): s
   const pad = (value: number) => String(value).padStart(2, '0');
 
   if (days > 0) {
-    return `${days}d ${pad(hours)}h left`;
+    return `${days}d ${pad(hours)}h`;
   }
 
   if (hours > 0) {
-    return `${hours}h ${pad(minutes)}m left`;
+    return `${hours}h ${pad(minutes)}m`;
   }
 
   if (minutes > 0) {
-    return `${minutes}m ${pad(seconds)}s left`;
+    return `${minutes}m ${pad(seconds)}s`;
   }
 
-  return `${seconds}s left`;
+  return `${seconds}s`;
 }

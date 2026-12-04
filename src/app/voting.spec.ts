@@ -152,19 +152,19 @@ describe('formatTimeRemaining', () => {
   const now = new Date('2026-12-03T10:00:00Z');
 
   it('reports days and hours when more than a day remains', () => {
-    expect(formatTimeRemaining('2026-12-05T13:00:00Z', now)).toBe('2d 03h left');
+    expect(formatTimeRemaining('2026-12-05T13:00:00Z', now)).toBe('2d 03h');
   });
 
   it('reports hours and minutes when less than a day remains', () => {
-    expect(formatTimeRemaining('2026-12-03T12:30:00Z', now)).toBe('2h 30m left');
+    expect(formatTimeRemaining('2026-12-03T12:30:00Z', now)).toBe('2h 30m');
   });
 
   it('reports minutes and seconds when less than an hour remains', () => {
-    expect(formatTimeRemaining('2026-12-03T10:05:30Z', now)).toBe('5m 30s left');
+    expect(formatTimeRemaining('2026-12-03T10:05:30Z', now)).toBe('5m 30s');
   });
 
   it('reports seconds when less than a minute remains', () => {
-    expect(formatTimeRemaining('2026-12-03T10:00:30Z', now)).toBe('30s left');
+    expect(formatTimeRemaining('2026-12-03T10:00:30Z', now)).toBe('30s');
   });
 
   it('reports the poll as closed once the deadline has passed', () => {

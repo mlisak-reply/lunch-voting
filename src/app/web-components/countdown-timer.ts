@@ -15,7 +15,7 @@ import { formatTimeRemaining } from '../../../lib/voting';
  * A framework-agnostic `<countdown-timer>` custom element (see `main.ts`, where it is registered
  * with `createCustomElement`). It takes a `deadline` attribute (ISO date-time string) and an
  * optional `label` attribute, and emits a plain `expired` `CustomEvent` once the deadline passes,
- * so any host page — Angular or not — can listen with `addEventListener('expired', ...)`.
+ * so any host page - Angular or not - can listen with `addEventListener('expired', ...)`.
  *
  * `ViewEncapsulation.ShadowDom` keeps its markup and styles isolated from the host page, while
  * still picking up the app's theme through CSS custom properties, which cross the shadow

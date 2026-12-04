@@ -1,5 +1,16 @@
 import { isPlatformBrowser } from '@angular/common';
-import { Component, DestroyRef, inject, OnInit, PLATFORM_ID, signal } from '@angular/core';
+import {
+  AfterViewInit,
+  Component,
+  DestroyRef,
+  ElementRef,
+  inject,
+  OnDestroy,
+  OnInit,
+  PLATFORM_ID,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
   AbstractControl,
@@ -10,6 +21,8 @@ import {
   ReactiveFormsModule,
 } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
+import flatpickr from 'flatpickr';
+import type { Instance as FlatpickrInstance } from 'flatpickr/dist/types/instance';
 import {
   createPollOptionsSchema,
   createPollSchema,
@@ -30,13 +43,15 @@ type OptionForm = FormGroup<{ name: FormControl<string> }>;
   templateUrl: './poll-create.html',
   styleUrl: './poll-create.scss',
 })
-export class PollCreatePage implements OnInit {
+export class PollCreatePage implements OnInit, AfterViewInit, OnDestroy {
   private readonly formBuilder = inject(NonNullableFormBuilder);
   private readonly pollService = inject(PollService);
   private readonly errorService = inject(ErrorService);
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+  private readonly deadlineInput = viewChild<ElementRef<HTMLInputElement>>('deadlineInput');
+  private flatpickrInstance?: FlatpickrInstance;
   readonly userStore = inject(UserStore);
   readonly deadlineLocal = signal('');
   readonly submitting = signal(false);
@@ -56,6 +71,29 @@ export class PollCreatePage implements OnInit {
     if (this.isBrowser) {
       this.updateDeadlineValue(this.formatLocalDateTime(new Date(Date.now() + 2 * 60 * 60 * 1000)));
     }
+  }
+
+  ngAfterViewInit(): void {
+    const input = this.deadlineInput()?.nativeElement;
+
+    if (!this.isBrowser || !input) {
+      return;
+    }
+
+    this.flatpickrInstance = flatpickr(input, {
+      enableTime: true,
+      time_24hr: true,
+      allowInput: true,
+      dateFormat: 'Y-m-d\\TH:i',
+      minDate: 'today',
+      maxDate: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
+      defaultDate: this.deadlineLocal() || undefined,
+      onChange: (_dates, dateStr) => this.updateDeadlineValue(dateStr),
+    });
+  }
+
+  ngOnDestroy(): void {
+    this.flatpickrInstance?.destroy();
   }
 
   addOption(): void {

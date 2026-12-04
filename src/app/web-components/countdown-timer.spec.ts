@@ -12,7 +12,7 @@ describe('CountdownTimerElement', () => {
     fixture.componentInstance.deadline = future;
     fixture.componentInstance.ngOnChanges();
 
-    expect(fixture.componentInstance.display()).toMatch(/left$/);
+    expect(fixture.componentInstance.display()).toMatch(/^\d+[smhd]/);
     expect(expired).toBe(false);
 
     fixture.componentInstance.ngOnDestroy();

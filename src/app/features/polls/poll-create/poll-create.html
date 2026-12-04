@@ -70,8 +70,11 @@
 
     <label class="field-label" for="poll-deadline">Voting deadline</label>
     <input
+      #deadlineInput
       id="poll-deadline"
-      type="datetime-local"
+      type="text"
+      autocomplete="off"
+      placeholder="Pick a date and time"
       [value]="deadlineLocal()"
       required
       [attr.aria-invalid]="fieldError(form.controls.deadline) ? true : null"

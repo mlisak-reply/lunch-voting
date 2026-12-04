@@ -1,3 +1,5 @@
+@use 'flatpickr/dist/flatpickr.min.css';
+
 *,
 *::before,
 *::after {
@@ -61,8 +63,7 @@ input {
   outline-offset: 3px;
 }
 
-input[type='text'],
-input[type='datetime-local'] {
+input[type='text'] {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: 0.6rem;
@@ -117,4 +118,60 @@ input[aria-invalid='true'] {
 .button--small {
   min-height: 2.4rem;
   padding: 0.45rem 0.75rem;
+}
+
+// Flatpickr calendar re-themed to match the app's purple palette instead of its default blue.
+.flatpickr-calendar {
+  border-radius: 0.75rem;
+  box-shadow: 0 10px 30px rgb(36 27 51 / 15%);
+  font-family: inherit;
+}
+
+.flatpickr-months .flatpickr-month,
+.flatpickr-current-month,
+span.flatpickr-weekday {
+  color: var(--color-text);
+}
+
+.flatpickr-months .flatpickr-prev-month,
+.flatpickr-months .flatpickr-next-month {
+  color: var(--color-primary);
+  fill: var(--color-primary);
+}
+
+.flatpickr-months .flatpickr-prev-month:hover,
+.flatpickr-months .flatpickr-next-month:hover {
+  color: #5b21b6;
+}
+
+.flatpickr-months .flatpickr-prev-month:hover svg,
+.flatpickr-months .flatpickr-next-month:hover svg {
+  fill: #5b21b6;
+}
+
+.flatpickr-day.selected,
+.flatpickr-day.selected:hover,
+.flatpickr-day.startRange,
+.flatpickr-day.endRange {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.flatpickr-day.today {
+  border-color: var(--color-primary);
+}
+
+.flatpickr-day:hover {
+  background: var(--color-primary-soft);
+}
+
+.flatpickr-time input:hover,
+.flatpickr-time .flatpickr-am-pm:hover,
+.flatpickr-time input:focus,
+.flatpickr-time .flatpickr-am-pm:focus {
+  background: var(--color-primary-soft);
+}
+
+.flatpickr-current-month .flatpickr-monthDropdown-months {
+  color: var(--color-text);
 }
