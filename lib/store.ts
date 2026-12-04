@@ -156,4 +156,16 @@ const globalStore = globalThis as typeof globalThis & {
   __lunchVotingPollStore?: PollStore;
 };
 
-export const pollStore = (globalStore.__lunchVotingPollStore ??= createPollStore());
+/**
+ * Exported as a lazily-initialized proxy rather than a plain singleton: merely importing this
+ * module (e.g. when Angular's build loads `server.ts` to discover prerender routes) must not
+ * attempt to connect to Redis. The real store is only constructed the first time one of its
+ * methods is actually called, i.e. when a request is handled at runtime.
+ */
+export const pollStore: PollStore = new Proxy({} as PollStore, {
+  get(_target, property, receiver) {
+    const store = (globalStore.__lunchVotingPollStore ??= createPollStore());
+    const value = Reflect.get(store, property, receiver);
+    return typeof value === 'function' ? value.bind(store) : value;
+  },
+});
