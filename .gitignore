@@ -13,7 +13,6 @@ yarn-error.log*
 # Environment / secrets
 .env
 .env.*
-!.env.example
 
 # Editors / IDE
 /.idea

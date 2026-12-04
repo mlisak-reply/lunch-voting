@@ -9,8 +9,8 @@
     "test": "ng test --watch=false",
     "serve:ssr:lunch-voting": "node dist/lunch-voting/server/server.mjs",
     "lint": "ng lint",
-    "format": "prettier --write \"src/**/*.{ts,html,scss}\" \"lib/**/*.{ts,html}\" angular.json openapi.yaml package.json tsconfig.json tsconfig.app.json tsconfig.spec.json eslint.config.js",
-    "format:check": "prettier --check \"src/**/*.{ts,html,scss}\" \"lib/**/*.{ts,html}\" angular.json openapi.yaml package.json tsconfig.json tsconfig.app.json tsconfig.spec.json eslint.config.js",
+    "format": "prettier --write \"src/**/*.{ts,html,scss}\" \"lib/**/*.{ts,html}\" angular.json docs/openapi.yaml package.json tsconfig.json tsconfig.app.json tsconfig.spec.json eslint.config.js",
+    "format:check": "prettier --check \"src/**/*.{ts,html,scss}\" \"lib/**/*.{ts,html}\" angular.json docs/openapi.yaml package.json tsconfig.json tsconfig.app.json tsconfig.spec.json eslint.config.js",
     "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.spec.json"
   },
   "prettier": {
