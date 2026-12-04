@@ -51,7 +51,12 @@ function validateUniqueOptionNames(
   const firstIndexByName = new Map<string, number>();
 
   options.forEach((option, index) => {
-    const key = option.name.toLowerCase();
+    const key = option.name.trim().toLowerCase();
+
+    if (!key) {
+      return;
+    }
+
     const firstIndex = firstIndexByName.get(key);
 
     if (firstIndex !== undefined) {
