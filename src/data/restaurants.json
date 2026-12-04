@@ -1,82 +1,122 @@
 [
   {
-    "slug": "green-leaf-kitchen",
-    "name": "Green Leaf Kitchen",
-    "cuisine": "Salads & Bowls",
-    "distanceMin": 5,
-    "priceLevel": 1,
-    "tags": ["vegetarian", "healthy", "quick"]
-  },
-  {
-    "slug": "trattoria-rossi",
-    "name": "Trattoria Rossi",
-    "cuisine": "Italian",
-    "distanceMin": 10,
-    "priceLevel": 2,
-    "tags": ["pasta", "pizza", "sit-down"]
-  },
-  {
-    "slug": "sakura-ramen-bar",
-    "name": "Sakura Ramen Bar",
-    "cuisine": "Japanese",
-    "distanceMin": 7,
-    "priceLevel": 2,
-    "tags": ["ramen", "noodles", "spicy"]
-  },
-  {
-    "slug": "the-burger-yard",
-    "name": "The Burger Yard",
-    "cuisine": "American",
+    "slug": "restauracja-tarasowa",
+    "name": "Restauracja Tarasowa",
+    "cuisine": "Polish-Mediterranean Fusion",
     "distanceMin": 12,
     "priceLevel": 2,
-    "tags": ["burgers", "fries", "casual"]
+    "tags": ["terrace", "fusion", "scenic"]
   },
   {
-    "slug": "curry-house",
-    "name": "Curry House",
-    "cuisine": "Indian",
-    "distanceMin": 15,
-    "priceLevel": 2,
-    "tags": ["curry", "spicy", "vegetarian-friendly"]
-  },
-  {
-    "slug": "le-petit-bistro",
-    "name": "Le Petit Bistro",
-    "cuisine": "French",
-    "distanceMin": 18,
-    "priceLevel": 3,
-    "tags": ["fine-dining", "wine", "sit-down"]
-  },
-  {
-    "slug": "taco-fiesta",
-    "name": "Taco Fiesta",
-    "cuisine": "Mexican",
-    "distanceMin": 8,
+    "slug": "baba",
+    "name": "BABA",
+    "cuisine": "Silesian",
+    "distanceMin": 6,
     "priceLevel": 1,
-    "tags": ["tacos", "quick", "spicy"]
+    "tags": ["comfort-food", "casual", "budget"]
   },
   {
-    "slug": "golden-dragon",
-    "name": "Golden Dragon",
-    "cuisine": "Chinese",
+    "slug": "ida-kitchen-wine",
+    "name": "IDA Kitchen & Wine",
+    "cuisine": "Modern Polish",
     "distanceMin": 9,
     "priceLevel": 2,
-    "tags": ["noodles", "dim-sum", "takeout"]
+    "tags": ["wine", "seasonal", "sit-down"]
   },
   {
-    "slug": "the-poke-stop",
-    "name": "The Poke Stop",
-    "cuisine": "Hawaiian",
-    "distanceMin": 6,
+    "slug": "mloda-polska",
+    "name": "Młoda Polska",
+    "cuisine": "Polish",
+    "distanceMin": 5,
     "priceLevel": 2,
-    "tags": ["poke", "healthy", "quick"]
+    "tags": ["bistro", "casual", "seasonal"]
   },
   {
-    "slug": "corner-deli",
-    "name": "Corner Deli",
-    "cuisine": "Sandwiches",
-    "distanceMin": 3,
-    "priceLevel": 1,
-    "tags": ["sandwiches", "quick", "budget"]
+    "slug": "dinette",
+    "name": "Dinette",
+    "cuisine": "European",
+    "distanceMin": 4,
+    "priceLevel": 2,
+    "tags": ["daily-menu", "cozy", "quick"]
+  },
+  {
+    "slug": "martim",
+    "name": "Martim",
+    "cuisine": "Portuguese & Seafood",
+    "distanceMin": 15,
+    "priceLevel": 3,
+    "tags": ["seafood", "riverside", "sit-down"]
+  },
+  {
+    "slug": "la-maddalena",
+    "name": "La Maddalena",
+    "cuisine": "Mediterranean",
+    "distanceMin": 14,
+    "priceLevel": 3,
+    "tags": ["fine-dining", "riverside", "date-night"]
+  },
+  {
+    "slug": "acquario",
+    "name": "Acquario",
+    "cuisine": "Italian",
+    "distanceMin": 16,
+    "priceLevel": 3,
+    "tags": ["fine-dining", "seafood", "wine"]
+  },
+  {
+    "slug": "monopol",
+    "name": "Monopol",
+    "cuisine": "Polish Fine Dining",
+    "distanceMin": 10,
+    "priceLevel": 3,
+    "tags": ["fine-dining", "historic", "sit-down"]
+  },
+  {
+    "slug": "wroclawska",
+    "name": "Wrocławska",
+    "cuisine": "Silesian",
+    "distanceMin": 7,
+    "priceLevel": 2,
+    "tags": ["traditional", "hearty", "sit-down"]
+  },
+  {
+    "slug": "mercado-tapas-bistro",
+    "name": "Mercado Tapas Bistro",
+    "cuisine": "Spanish",
+    "distanceMin": 8,
+    "priceLevel": 2,
+    "tags": ["tapas", "sharing", "wine"]
+  },
+  {
+    "slug": "campo-modern-grill",
+    "name": "CAMPO Modern Grill",
+    "cuisine": "Steakhouse",
+    "distanceMin": 18,
+    "priceLevel": 3,
+    "tags": ["steak", "grill", "meat-lovers"]
+  },
+  {
+    "slug": "lwia-brama",
+    "name": "Lwia Brama",
+    "cuisine": "Polish",
+    "distanceMin": 11,
+    "priceLevel": 2,
+    "tags": ["historic", "terrace", "sit-down"]
+  },
+  {
+    "slug": "warsztat-food-garden",
+    "name": "Warsztat – Food & Garden",
+    "cuisine": "Seasonal Polish",
+    "distanceMin": 20,
+    "priceLevel": 2,
+    "tags": ["garden", "seasonal", "vegetarian-friendly"]
+  },
+  {
+    "slug": "korill-180",
+    "name": "Korill 180",
+    "cuisine": "Korean BBQ",
+    "distanceMin": 13,
+    "priceLevel": 2,
+    "tags": ["bbq", "grill", "sharing"]
   }
 ]
