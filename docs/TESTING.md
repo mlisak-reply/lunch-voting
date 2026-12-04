@@ -7,8 +7,8 @@ This guide is written for someone **testing** the app, not actively developing i
 You have 3 options:
 
 - use an already-deployed Vercel URL - **[lunch-voting-9mlgb39wz-mlisak-reply.vercel.app](https://lunch-voting-9mlgb39wz-mlisak-reply.vercel.app/)**
-- [Run it locally](README.md#run-it-locally) (requires Node.js 20.19+/22.12+/24+ and npm)
-- [deploy your own copy](README.md#deploy-your-own) (optional, free Vercel + Upstash accounts)
+- [Run it locally](../README.md#run-it-locally) (requires Node.js 20.19+/22.12+/24+ and npm)
+- [deploy your own copy](../README.md#deploy-your-own) (optional, free Vercel + Upstash accounts)
 
 Everything below assumes the app is already running - at `http://localhost:4200` for a local run, or at your deployment's URL.
 

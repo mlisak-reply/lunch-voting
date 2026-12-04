@@ -32,7 +32,7 @@ If this link ever goes stale (Vercel generates a new URL per deployment), see [R
 | State         | Signals for UI state (`UserStore`), RxJS for async streams (polling, search)                                                              |
 | Rendering     | Hybrid SSR/CSR/prerender per route (Angular SSR + `@angular/ssr`)                                                                         |
 | Web Components| `<countdown-timer>` built with Angular Elements (`createCustomElement`), rendered in a Shadow DOM                                         |
-| API           | REST, in-process Express server, `application/problem+json` errors, documented in [`openapi.yaml`](openapi.yaml)                          |
+| API           | REST, in-process Express server, `application/problem+json` errors, documented in [`openapi.yaml`](docs/openapi.yaml)                     |
 | Storage       | In-memory by default; Upstash Redis when `UPSTASH_REDIS_REST_URL`/`UPSTASH_REDIS_REST_TOKEN` are set (see [`.env.example`](.env.example)) |
 | Testing       | Vitest (`@angular/build:unit-test`) for unit tests                                                                                        |
 | Lint / format | ESLint (`typescript-eslint`, `angular-eslint`) + Prettier                                                                                 |
@@ -91,10 +91,12 @@ The app ships with `vercel.json` and `api/index.mjs`, which route every request 
 
 ## Testing
 
-See **[TESTING.md](TESTING.md)** for the full test guide: automated checks (lint, typecheck, unit tests, build) and manual test scripts for polls/voting, the restaurant catalog, accessibility, and the `<countdown-timer>` Web Component.
+See **[docs/TESTING.md](docs/TESTING.md)** for the full test guide: automated checks (lint, typecheck, unit tests, build) and manual test scripts for polls/voting, the restaurant catalog, accessibility, and the `<countdown-timer>` Web Component.
 
 ## Project docs
 
-- [`TESTING.md`](TESTING.md) - the test guide.
-- [`openapi.yaml`](openapi.yaml) - REST API contract.
+- [`docs/TESTING.md`](docs/TESTING.md) - the test guide.
+- [`docs/openapi.yaml`](docs/openapi.yaml) - REST API contract.
+- [`docs/PLAN.md`](docs/PLAN.md) - original project plan.
+- [`docs/PROGRESS.md`](docs/PROGRESS.md) - development changelog.
 
