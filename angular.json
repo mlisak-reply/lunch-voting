@@ -28,7 +28,7 @@
             "assets": [
               {
                 "glob": "**/*",
-                "input": "public"
+                "input": "icons"
               }
             ],
             "styles": ["src/styles.scss"],
