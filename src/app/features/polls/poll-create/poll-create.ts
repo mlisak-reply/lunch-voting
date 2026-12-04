@@ -21,8 +21,8 @@ import {
   ReactiveFormsModule,
 } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import flatpickr from 'flatpickr';
-import type { Instance as FlatpickrInstance } from 'flatpickr/dist/types/instance';
+import AirDatepicker from 'air-datepicker';
+import type { AirDatepickerLocale } from 'air-datepicker';
 import {
   createPollOptionsSchema,
   createPollSchema,
@@ -36,6 +36,34 @@ import { UserStore } from '../../../core/user/user.store';
 import { zodValidator } from '../../../shared/validators/zod-validator';
 
 type OptionForm = FormGroup<{ name: FormControl<string> }>;
+
+// Air Datepicker defaults to Russian; inline the English locale here rather than importing
+// `air-datepicker/locale/en` (a CommonJS module that triggers an esbuild optimization-bailout warning).
+const AIR_DATEPICKER_LOCALE_EN: AirDatepickerLocale = {
+  days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+  daysShort: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+  daysMin: ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'],
+  months: [
+    'January',
+    'February',
+    'March',
+    'April',
+    'May',
+    'June',
+    'July',
+    'August',
+    'September',
+    'October',
+    'November',
+    'December',
+  ],
+  monthsShort: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+  today: 'Today',
+  clear: 'Clear',
+  dateFormat: 'MM/dd/yyyy',
+  timeFormat: 'hh:mm aa',
+  firstDay: 0,
+};
 
 @Component({
   selector: 'app-poll-create',
@@ -51,7 +79,7 @@ export class PollCreatePage implements OnInit, AfterViewInit, OnDestroy {
   private readonly destroyRef = inject(DestroyRef);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   private readonly deadlineInput = viewChild<ElementRef<HTMLInputElement>>('deadlineInput');
-  private flatpickrInstance?: FlatpickrInstance;
+  private datepicker?: AirDatepicker<HTMLInputElement>;
   readonly userStore = inject(UserStore);
   readonly deadlineLocal = signal('');
   readonly submitting = signal(false);
@@ -80,20 +108,28 @@ export class PollCreatePage implements OnInit, AfterViewInit, OnDestroy {
       return;
     }
 
-    this.flatpickrInstance = flatpickr(input, {
-      enableTime: true,
-      time_24hr: true,
-      allowInput: true,
-      dateFormat: 'Y-m-d\\TH:i',
-      minDate: 'today',
+    const defaultDate = this.deadlineLocal() ? new Date(this.deadlineLocal()) : new Date();
+
+    this.datepicker = new AirDatepicker(input, {
+      locale: AIR_DATEPICKER_LOCALE_EN,
+      timepicker: true,
+      dateFormat: 'yyyy-MM-dd',
+      timeFormat: 'HH:mm',
+      dateTimeSeparator: 'T',
+      minDate: new Date(),
       maxDate: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
-      defaultDate: this.deadlineLocal() || undefined,
-      onChange: (_dates, dateStr) => this.updateDeadlineValue(dateStr),
+      selectedDates: [defaultDate],
+      autoClose: true,
+      onSelect: ({ formattedDate }) => {
+        if (typeof formattedDate === 'string') {
+          this.updateDeadlineValue(formattedDate);
+        }
+      },
     });
   }
 
   ngOnDestroy(): void {
-    this.flatpickrInstance?.destroy();
+    this.datepicker?.destroy();
   }
 
   addOption(): void {

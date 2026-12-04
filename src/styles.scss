@@ -1,4 +1,4 @@
-@use 'flatpickr/dist/flatpickr.min.css';
+@use 'air-datepicker/air-datepicker.css';
 
 *,
 *::before,
@@ -120,58 +120,25 @@ input[aria-invalid='true'] {
   padding: 0.45rem 0.75rem;
 }
 
-// Flatpickr calendar re-themed to match the app's purple palette instead of its default blue.
-.flatpickr-calendar {
+// Air Datepicker re-themed to match the app's purple palette instead of its default blue.
+.air-datepicker {
+  --adp-accent-color: var(--color-primary);
+  --adp-color-current-date: var(--color-primary);
+  --adp-background-color-hover: var(--color-primary-soft);
+  --adp-background-color-selected-other-month-focused: #5b21b6;
+  --adp-background-color-selected-other-month: var(--color-primary);
+  --adp-cell-background-color-selected: var(--color-primary);
+  --adp-cell-background-color-selected-hover: #5b21b6;
+  --adp-cell-background-color-in-range: var(--color-primary-soft);
+  --adp-cell-background-color-in-range-hover: var(--color-primary-soft);
+  --adp-day-name-color: var(--color-primary);
+  --adp-day-name-color-hover: #5b21b6;
+  --adp-font-family: inherit;
+  border: 1px solid var(--color-border);
   border-radius: 0.75rem;
   box-shadow: 0 10px 30px rgb(36 27 51 / 15%);
-  font-family: inherit;
 }
 
-.flatpickr-months .flatpickr-month,
-.flatpickr-current-month,
-span.flatpickr-weekday {
-  color: var(--color-text);
-}
-
-.flatpickr-months .flatpickr-prev-month,
-.flatpickr-months .flatpickr-next-month {
+.air-datepicker-button {
   color: var(--color-primary);
-  fill: var(--color-primary);
-}
-
-.flatpickr-months .flatpickr-prev-month:hover,
-.flatpickr-months .flatpickr-next-month:hover {
-  color: #5b21b6;
-}
-
-.flatpickr-months .flatpickr-prev-month:hover svg,
-.flatpickr-months .flatpickr-next-month:hover svg {
-  fill: #5b21b6;
-}
-
-.flatpickr-day.selected,
-.flatpickr-day.selected:hover,
-.flatpickr-day.startRange,
-.flatpickr-day.endRange {
-  background: var(--color-primary);
-  border-color: var(--color-primary);
-}
-
-.flatpickr-day.today {
-  border-color: var(--color-primary);
-}
-
-.flatpickr-day:hover {
-  background: var(--color-primary-soft);
-}
-
-.flatpickr-time input:hover,
-.flatpickr-time .flatpickr-am-pm:hover,
-.flatpickr-time input:focus,
-.flatpickr-time .flatpickr-am-pm:focus {
-  background: var(--color-primary-soft);
-}
-
-.flatpickr-current-month .flatpickr-monthDropdown-months {
-  color: var(--color-text);
 }
