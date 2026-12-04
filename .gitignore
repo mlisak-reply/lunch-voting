@@ -6,6 +6,7 @@ yarn-error.log*
 # Angular build output
 /dist
 /.angular
+/bazel-out
 /tmp
 /out-tsc
 

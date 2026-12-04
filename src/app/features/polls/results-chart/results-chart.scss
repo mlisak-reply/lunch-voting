@@ -1,0 +1,57 @@
+.results {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+  margin-top: 2rem;
+  padding: 1.25rem;
+}
+
+.results__heading,
+.result-row__label {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+
+.results__heading h2 {
+  font-size: 1.15rem;
+  margin: 0;
+}
+
+.results__heading span,
+.result-row__label span:last-child {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.result-row {
+  margin-top: 1.25rem;
+}
+
+.result-row__label {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.result-bar {
+  background: var(--color-border);
+  border-radius: 999px;
+  height: 0.6rem;
+  overflow: hidden;
+}
+
+.result-bar span {
+  background: var(--color-primary);
+  border-radius: inherit;
+  display: block;
+  height: 100%;
+  transition: width 200ms ease;
+}
+
+.winner-label {
+  color: var(--color-success);
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-top: 0.4rem;
+}

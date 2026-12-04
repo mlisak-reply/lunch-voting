@@ -1,0 +1,64 @@
+<a class="back-link" routerLink="/">← Back to polls</a>
+
+@if (error(); as message) {
+  <p class="notice notice--error" role="alert">{{ message }}</p>
+}
+
+@if (loading()) {
+  <p class="notice" role="status">Loading poll…</p>
+} @else if (details(); as data) {
+  <section class="poll-detail">
+    <p class="eyebrow">{{ data.results.isClosed ? 'Voting closed' : 'Lunch poll' }}</p>
+    <h1>{{ data.poll.title }}</h1>
+    <p class="poll-meta">
+      Created by {{ data.poll.createdBy }} · Deadline {{ data.poll.deadline | date: 'medium' }}
+    </p>
+
+    @if (!data.results.isClosed) {
+      <p class="countdown" aria-live="polite">{{ timeRemaining() }}</p>
+    }
+
+    @if (!data.results.isClosed) {
+      <fieldset class="vote-options">
+        <legend>Choose your restaurant</legend>
+        @for (option of data.poll.options; track option.id) {
+          <label class="vote-option">
+            <input
+              type="radio"
+              name="restaurant-option"
+              [value]="option.id"
+              [checked]="selectedOptionId() === option.id"
+              (change)="selectedOptionId.set(option.id)"
+            />
+            <span>{{ option.name }}</span>
+          </label>
+        }
+      </fieldset>
+
+      @if (!userStore.name()) {
+        <p class="notice">Choose your name in the header before voting.</p>
+      }
+
+      <button
+        class="button"
+        type="button"
+        [disabled]="!selectedOptionId() || !userStore.name() || voting()"
+        (click)="vote()"
+      >
+        {{ voting() ? 'Saving vote…' : 'Submit vote' }}
+      </button>
+    } @else {
+      <p class="closed-message">This poll is closed. Thanks for voting!</p>
+    }
+
+    @defer (on viewport; hydrate on viewport) {
+      <app-results-chart [options]="data.poll.options" [results]="data.results" />
+    } @placeholder {
+      <p class="notice" role="status">Scroll down to see results.</p>
+    } @loading {
+      <p class="notice" role="status">Loading results…</p>
+    }
+  </section>
+} @else if (!error()) {
+  <p class="notice" role="status">Poll not found.</p>
+}

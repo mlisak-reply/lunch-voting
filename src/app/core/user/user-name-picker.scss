@@ -1,0 +1,60 @@
+:host {
+  display: block;
+}
+
+.user-summary,
+.name-form__controls {
+  align-items: center;
+  display: flex;
+  gap: 0.75rem;
+}
+
+.user-summary {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.name-form {
+  display: grid;
+  gap: 0.4rem;
+  min-width: 14rem;
+}
+
+.name-form label {
+  color: var(--color-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.name-form input {
+  min-width: 0;
+  width: 100%;
+}
+
+.text-button {
+  background: none;
+  border: 0;
+  color: var(--color-primary);
+  cursor: pointer;
+  font: inherit;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.field-error {
+  color: var(--color-danger);
+  font-size: 0.8rem;
+  margin: 0;
+}
+
+@media (max-width: 42rem) {
+  .name-form {
+    width: 100%;
+  }
+
+  .user-summary {
+    justify-content: space-between;
+    width: 100%;
+  }
+}

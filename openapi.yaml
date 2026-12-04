@@ -1,0 +1,223 @@
+openapi: 3.1.0
+info:
+  title: Lunch Voting API
+  version: 1.0.0
+servers:
+  - url: /
+paths:
+  /api/polls:
+    get:
+      operationId: listPolls
+      summary: List polls
+      responses:
+        '200':
+          description: Polls ordered from newest to oldest
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Poll'
+    post:
+      operationId: createPoll
+      summary: Create a poll
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreatePoll'
+      responses:
+        '201':
+          description: Poll created
+          headers:
+            Location:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Poll'
+        '400':
+          $ref: '#/components/responses/Problem'
+  /api/polls/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+    get:
+      operationId: getPoll
+      summary: Get a poll and its results
+      responses:
+        '200':
+          description: Poll and current voting results
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PollDetails'
+        '404':
+          $ref: '#/components/responses/Problem'
+  /api/polls/{id}/votes/{voter}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: voter
+        in: path
+        required: true
+        schema:
+          type: string
+    put:
+      operationId: castOrChangeVote
+      summary: Cast or change a vote
+      description: Repeating the same request does not change the stored vote.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VoteInput'
+      responses:
+        '200':
+          description: Updated poll and voting results
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PollDetails'
+        '400':
+          $ref: '#/components/responses/Problem'
+        '404':
+          $ref: '#/components/responses/Problem'
+        '409':
+          $ref: '#/components/responses/Problem'
+components:
+  responses:
+    Problem:
+      description: RFC 9457 problem details
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ProblemDetail'
+  schemas:
+    CreatePoll:
+      type: object
+      required: [title, options, deadline, createdBy]
+      properties:
+        title:
+          type: string
+          minLength: 3
+          maxLength: 80
+        options:
+          type: array
+          minItems: 2
+          maxItems: 10
+          items:
+            $ref: '#/components/schemas/CreatePollOption'
+        deadline:
+          type: string
+          format: date-time
+          description: ISO 8601 date-time with a timezone offset, at most seven days ahead
+        createdBy:
+          type: string
+          minLength: 2
+          maxLength: 30
+    CreatePollOption:
+      type: object
+      required: [name]
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 50
+        restaurantSlug:
+          type: string
+    Poll:
+      type: object
+      required: [id, title, options, deadline, createdBy, createdAt]
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        options:
+          type: array
+          items:
+            $ref: '#/components/schemas/PollOption'
+        deadline:
+          type: string
+          format: date-time
+        createdBy:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+    PollOption:
+      type: object
+      required: [id, name]
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        restaurantSlug:
+          type: string
+    PollDetails:
+      type: object
+      required: [poll, results]
+      properties:
+        poll:
+          $ref: '#/components/schemas/Poll'
+        results:
+          $ref: '#/components/schemas/PollResults'
+    PollResults:
+      type: object
+      required: [pollId, totals, totalVotes, winnerId, isClosed]
+      properties:
+        pollId:
+          type: string
+        totals:
+          type: object
+          additionalProperties:
+            type: integer
+            minimum: 0
+        totalVotes:
+          type: integer
+          minimum: 0
+        winnerId:
+          type: [string, 'null']
+        isClosed:
+          type: boolean
+    VoteInput:
+      type: object
+      required: [optionId]
+      properties:
+        optionId:
+          type: string
+    ProblemDetail:
+      type: object
+      required: [type, title, status]
+      properties:
+        type:
+          type: string
+          format: uri-reference
+        title:
+          type: string
+        status:
+          type: integer
+          minimum: 400
+          maximum: 599
+        errors:
+          type: array
+          items:
+            type: object
+            required: [pointer, detail]
+            properties:
+              pointer:
+                type: string
+                description: JSON Pointer to the invalid request field
+              detail:
+                type: string

@@ -1,0 +1,42 @@
+<section class="page-heading">
+  <div>
+    <p class="eyebrow">Explore the catalog</p>
+    <h1>Restaurants</h1>
+    <p class="page-intro">Browse nearby places — handy when picking options for your next poll.</p>
+  </div>
+</section>
+
+<label class="search-label" for="restaurant-search">Search restaurants</label>
+<input
+  id="restaurant-search"
+  class="search-input"
+  type="text"
+  [formControl]="searchControl"
+  placeholder="Search by name, cuisine, or tag"
+/>
+
+@if (restaurants().length === 0) {
+  <section class="empty-state" aria-labelledby="empty-title">
+    <span class="empty-state__icon" aria-hidden="true">🔍</span>
+    <h2 id="empty-title">No restaurants match your search</h2>
+    <p>Try a different name, cuisine, or tag.</p>
+  </section>
+} @else {
+  <section class="restaurant-grid" aria-label="Restaurants">
+    @for (restaurant of restaurants(); track restaurant.slug) {
+      <a class="restaurant-card" [routerLink]="['/restaurants', restaurant.slug]">
+        <div class="restaurant-card__topline">
+          <span>{{ restaurant.cuisine }}</span>
+          <span>{{ restaurant.priceLevel | priceLevel }}</span>
+        </div>
+        <h2>{{ restaurant.name }}</h2>
+        <p>{{ restaurant.distanceMin }} min walk</p>
+        <ul class="tag-list">
+          @for (tag of restaurant.tags; track tag) {
+            <li>{{ tag }}</li>
+          }
+        </ul>
+      </a>
+    }
+  </section>
+}

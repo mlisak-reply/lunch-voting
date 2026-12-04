@@ -1,0 +1,32 @@
+<div class="app-shell">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" routerLink="/" aria-label="LunchVote home">
+        <span class="brand__mark" aria-hidden="true">LV</span>
+        <span>LunchVote</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+          Polls
+        </a>
+        <a routerLink="/polls/new" routerLinkActive="active">Create poll</a>
+        <a routerLink="/restaurants" routerLinkActive="active">Restaurants</a>
+      </nav>
+
+      @defer (on idle) {
+        <app-user-name-picker />
+      } @placeholder {
+        <span class="profile-placeholder">Preparing your profile…</span>
+      }
+    </div>
+  </header>
+
+  <main id="main-content" class="main-content" tabindex="-1">
+    <router-outlet />
+  </main>
+
+  <footer class="footer">A little more delicious teamwork.</footer>
+</div>

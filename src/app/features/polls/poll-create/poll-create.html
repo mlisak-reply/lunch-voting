@@ -1,0 +1,98 @@
+<section class="form-page">
+  <a class="back-link" routerLink="/">← Back to polls</a>
+  <p class="eyebrow">Make the decision together</p>
+  <h1>Create a lunch poll</h1>
+  <p class="page-intro">Add a few places and give your team time to choose.</p>
+
+  @if (!userStore.name()) {
+    <p class="notice" role="status">Choose your name in the header to create a poll.</p>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="createPoll()">
+    <label class="field-label" for="poll-title">Poll title</label>
+    <input
+      id="poll-title"
+      type="text"
+      formControlName="title"
+      placeholder="Friday team lunch"
+      maxlength="80"
+      required
+      [attr.aria-invalid]="fieldError(form.controls.title) ? true : null"
+      [attr.aria-describedby]="fieldError(form.controls.title) ? 'poll-title-error' : null"
+    />
+    @if (fieldError(form.controls.title); as error) {
+      <p id="poll-title-error" class="field-error" role="alert">{{ error }}</p>
+    }
+
+    <fieldset class="options-fieldset" formArrayName="options">
+      <legend>Restaurant options <span>(2–10)</span></legend>
+      @for (option of options.controls; track $index; let index = $index) {
+        <div class="option-row" [formGroupName]="index">
+          <label class="visually-hidden" [for]="'option-' + index">Option {{ index + 1 }}</label>
+          <input
+            [id]="'option-' + index"
+            type="text"
+            formControlName="name"
+            [placeholder]="'Restaurant ' + (index + 1)"
+            maxlength="50"
+            required
+            [attr.aria-invalid]="fieldError(option.controls.name) ? true : null"
+            [attr.aria-describedby]="
+              fieldError(option.controls.name) ? 'option-' + index + '-error' : null
+            "
+          />
+          <button
+            class="icon-button"
+            type="button"
+            [disabled]="options.length <= 2"
+            [attr.aria-label]="'Remove option ' + (index + 1)"
+            (click)="removeOption(index)"
+          >
+            Remove
+          </button>
+        </div>
+        @if (fieldError(option.controls.name); as error) {
+          <p [id]="'option-' + index + '-error'" class="field-error" role="alert">{{ error }}</p>
+        }
+      }
+      @if (fieldError(options); as error) {
+        <p class="field-error" role="alert">{{ error }}</p>
+      }
+      <button
+        class="text-button"
+        type="button"
+        [disabled]="options.length >= 10"
+        (click)="addOption()"
+      >
+        + Add another option
+      </button>
+    </fieldset>
+
+    <label class="field-label" for="poll-deadline">Voting deadline</label>
+    <input
+      id="poll-deadline"
+      type="datetime-local"
+      [value]="deadlineLocal()"
+      required
+      [attr.aria-invalid]="fieldError(form.controls.deadline) ? true : null"
+      [attr.aria-describedby]="
+        fieldError(form.controls.deadline)
+          ? 'poll-deadline-error poll-deadline-hint'
+          : 'poll-deadline-hint'
+      "
+      (input)="updateDeadline($event)"
+    />
+    @if (fieldError(form.controls.deadline); as error) {
+      <p id="poll-deadline-error" class="field-error" role="alert">{{ error }}</p>
+    }
+    <p id="poll-deadline-hint" class="field-hint">The deadline must be within the next 7 days.</p>
+
+    @if (submitError(); as error) {
+      <p class="notice notice--error" role="alert">{{ error }}</p>
+    }
+
+    <button class="button" type="submit" [disabled]="submitting()">
+      {{ submitting() ? 'Creating…' : 'Create poll' }}
+    </button>
+  </form>
+</section>

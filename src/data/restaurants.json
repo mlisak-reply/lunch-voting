@@ -1,0 +1,82 @@
+[
+  {
+    "slug": "green-leaf-kitchen",
+    "name": "Green Leaf Kitchen",
+    "cuisine": "Salads & Bowls",
+    "distanceMin": 5,
+    "priceLevel": 1,
+    "tags": ["vegetarian", "healthy", "quick"]
+  },
+  {
+    "slug": "trattoria-rossi",
+    "name": "Trattoria Rossi",
+    "cuisine": "Italian",
+    "distanceMin": 10,
+    "priceLevel": 2,
+    "tags": ["pasta", "pizza", "sit-down"]
+  },
+  {
+    "slug": "sakura-ramen-bar",
+    "name": "Sakura Ramen Bar",
+    "cuisine": "Japanese",
+    "distanceMin": 7,
+    "priceLevel": 2,
+    "tags": ["ramen", "noodles", "spicy"]
+  },
+  {
+    "slug": "the-burger-yard",
+    "name": "The Burger Yard",
+    "cuisine": "American",
+    "distanceMin": 12,
+    "priceLevel": 2,
+    "tags": ["burgers", "fries", "casual"]
+  },
+  {
+    "slug": "curry-house",
+    "name": "Curry House",
+    "cuisine": "Indian",
+    "distanceMin": 15,
+    "priceLevel": 2,
+    "tags": ["curry", "spicy", "vegetarian-friendly"]
+  },
+  {
+    "slug": "le-petit-bistro",
+    "name": "Le Petit Bistro",
+    "cuisine": "French",
+    "distanceMin": 18,
+    "priceLevel": 3,
+    "tags": ["fine-dining", "wine", "sit-down"]
+  },
+  {
+    "slug": "taco-fiesta",
+    "name": "Taco Fiesta",
+    "cuisine": "Mexican",
+    "distanceMin": 8,
+    "priceLevel": 1,
+    "tags": ["tacos", "quick", "spicy"]
+  },
+  {
+    "slug": "golden-dragon",
+    "name": "Golden Dragon",
+    "cuisine": "Chinese",
+    "distanceMin": 9,
+    "priceLevel": 2,
+    "tags": ["noodles", "dim-sum", "takeout"]
+  },
+  {
+    "slug": "the-poke-stop",
+    "name": "The Poke Stop",
+    "cuisine": "Hawaiian",
+    "distanceMin": 6,
+    "priceLevel": 2,
+    "tags": ["poke", "healthy", "quick"]
+  },
+  {
+    "slug": "corner-deli",
+    "name": "Corner Deli",
+    "cuisine": "Sandwiches",
+    "distanceMin": 3,
+    "priceLevel": 1,
+    "tags": ["sandwiches", "quick", "budget"]
+  }
+]

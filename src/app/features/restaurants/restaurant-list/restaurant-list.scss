@@ -1,0 +1,133 @@
+.page-heading {
+  margin: 2.5rem 0 1.5rem;
+}
+
+.page-heading h1 {
+  margin: 0.3rem 0 0;
+}
+
+.eyebrow {
+  color: var(--color-primary);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.page-intro {
+  color: var(--color-muted);
+  margin-bottom: 0;
+}
+
+.search-label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+.search-input {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  color: inherit;
+  font: inherit;
+  margin-bottom: 1.5rem;
+  max-width: 24rem;
+  padding: 0.65rem 0.9rem;
+  width: 100%;
+}
+
+.search-input:focus-visible {
+  border-color: var(--color-primary);
+  outline: 2px solid var(--color-primary);
+  outline-offset: 1px;
+}
+
+.restaurant-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  margin-bottom: 3rem;
+}
+
+.restaurant-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+  color: inherit;
+  display: block;
+  padding: 1.25rem;
+  text-decoration: none;
+  transition:
+    border-color 150ms ease,
+    transform 150ms ease;
+}
+
+.restaurant-card:hover {
+  border-color: var(--color-primary);
+  transform: translateY(-2px);
+}
+
+.restaurant-card__topline {
+  align-items: center;
+  color: var(--color-muted);
+  display: flex;
+  font-size: 0.8rem;
+  justify-content: space-between;
+}
+
+.restaurant-card h2 {
+  font-size: 1.2rem;
+  margin: 1rem 0 0.4rem;
+}
+
+.restaurant-card p {
+  color: var(--color-muted);
+  margin: 0.35rem 0;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+}
+
+.tag-list li {
+  background: var(--color-primary-soft);
+  border-radius: 999px;
+  color: var(--color-primary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.25rem 0.6rem;
+}
+
+.empty-state {
+  align-items: center;
+  background: var(--color-surface);
+  border: 1px dashed var(--color-border);
+  border-radius: 1rem;
+  display: flex;
+  flex-direction: column;
+  margin: 3rem auto;
+  max-width: 34rem;
+  padding: 3rem 1.5rem;
+  text-align: center;
+}
+
+.empty-state__icon {
+  font-size: 2.5rem;
+}
+
+.empty-state h2 {
+  margin: 1rem 0 0.25rem;
+}
+
+.empty-state p {
+  color: var(--color-muted);
+  margin: 0 0 1.25rem;
+}

@@ -1,0 +1,30 @@
+@if (userStore.name(); as name) {
+  @if (!editing()) {
+    <div class="user-summary" aria-live="polite">
+      <span
+        >Voting as <strong>{{ name }}</strong></span
+      >
+      <button class="text-button" type="button" (click)="changeName()">Change name</button>
+    </div>
+  }
+}
+
+@if (editing()) {
+  <form class="name-form" [formGroup]="form" (ngSubmit)="saveName()">
+    <label for="user-name">{{ userStore.name() ? 'Change your name' : 'Your name' }}</label>
+    <div class="name-form__controls">
+      <input
+        id="user-name"
+        type="text"
+        formControlName="name"
+        autocomplete="name"
+        [attr.aria-invalid]="nameError ? true : null"
+        [attr.aria-describedby]="nameError ? 'user-name-error' : null"
+      />
+      <button class="button button--small" type="submit">Save</button>
+    </div>
+    @if (nameError; as error) {
+      <p id="user-name-error" class="field-error" role="alert">{{ error }}</p>
+    }
+  </form>
+}

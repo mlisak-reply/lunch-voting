@@ -1,0 +1,28 @@
+<section class="results" aria-labelledby="results-heading" aria-live="polite">
+  <div class="results__heading">
+    <h2 id="results-heading">Results</h2>
+    <span>{{ results().totalVotes }} {{ results().totalVotes === 1 ? 'vote' : 'votes' }}</span>
+  </div>
+  @for (option of options(); track option.id) {
+    <div class="result-row">
+      <div class="result-row__label">
+        <span>{{ option.name }}</span>
+        <span>{{ results().totals[option.id] }}</span>
+      </div>
+      <div
+        class="result-bar"
+        role="img"
+        [attr.aria-label]="option.name + ': ' + results().totals[option.id] + ' votes'"
+      >
+        <span
+          [style.width.%]="
+            results().totalVotes ? (results().totals[option.id] / results().totalVotes) * 100 : 0
+          "
+        ></span>
+      </div>
+      @if (results().winnerId === option.id) {
+        <span class="winner-label">Winner</span>
+      }
+    </div>
+  }
+</section>

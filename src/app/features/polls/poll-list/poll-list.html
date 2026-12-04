@@ -1,0 +1,39 @@
+<section class="page-heading">
+  <div>
+    <p class="eyebrow">Good food, better decisions</p>
+    <h1>Where should we have lunch?</h1>
+    <p class="page-intro">Create a poll, share the link, and let the team decide.</p>
+  </div>
+  <a class="button" routerLink="/polls/new">Create a poll</a>
+</section>
+
+@if (error(); as message) {
+  <p class="notice notice--error" role="alert">{{ message }}</p>
+}
+
+@if (loading()) {
+  <p class="notice" role="status">Loading polls…</p>
+} @else if (polls().length === 0 && !error()) {
+  <section class="empty-state" aria-labelledby="empty-title">
+    <span class="empty-state__icon" aria-hidden="true">🍽</span>
+    <h2 id="empty-title">No polls yet</h2>
+    <p>Start a lunch poll and invite your team to vote.</p>
+    <a class="button button--secondary" routerLink="/polls/new">Create the first poll</a>
+  </section>
+} @else {
+  <section class="poll-grid" aria-label="Lunch polls">
+    @for (poll of polls(); track poll.id) {
+      <a class="poll-card" [routerLink]="['/polls', poll.id]">
+        <div class="poll-card__topline">
+          <span class="status-pill" [class.status-pill--closed]="isClosed(poll)">
+            {{ isClosed(poll) ? 'Closed' : 'Voting open' }}
+          </span>
+          <span>{{ poll.options.length }} options</span>
+        </div>
+        <h2>{{ poll.title }}</h2>
+        <p>Created by {{ poll.createdBy }}</p>
+        <p class="poll-card__deadline">Deadline: {{ poll.deadline | date: 'medium' }}</p>
+      </a>
+    }
+  </section>
+}

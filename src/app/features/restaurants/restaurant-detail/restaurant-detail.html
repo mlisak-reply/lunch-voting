@@ -1,0 +1,18 @@
+<a class="back-link" routerLink="/restaurants">← Back to restaurants</a>
+
+@if (restaurant(); as data) {
+  <section class="restaurant-detail">
+    <p class="eyebrow">{{ data.cuisine }}</p>
+    <h1>{{ data.name }}</h1>
+    <p class="restaurant-meta">
+      {{ data.distanceMin }} min walk · {{ data.priceLevel | priceLevel }}
+    </p>
+    <ul class="tag-list">
+      @for (tag of data.tags; track tag) {
+        <li>{{ tag }}</li>
+      }
+    </ul>
+  </section>
+} @else {
+  <p class="notice" role="status">Restaurant not found.</p>
+}
