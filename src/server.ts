@@ -22,7 +22,10 @@ import { pollStore } from '../lib/store';
 const browserDistFolder = join(import.meta.dirname, '../browser');
 
 const app = express();
-const angularApp = new AngularNodeAppEngine();
+// Vercel's edge proxy sits in front of every request and sets X-Forwarded-* headers
+// (for the real client IP/host/proto). Without trusting them, @angular/ssr silently
+// falls back to serving the CSR shell instead of throwing, which is hard to notice.
+const angularApp = new AngularNodeAppEngine({ trustProxyHeaders: true });
 
 /**
  * Example Express Rest API endpoints can be defined here.
